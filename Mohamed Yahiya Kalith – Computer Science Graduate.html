@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mohamed Yahiya Kalith – Computer Science Graduate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F6F8;--surface:#FFFFFF;--ink:#13233F;--muted:#506078;--line:#D5DDE6;
+  --accent:#F0A000;--accent-ink:#13233F;--teal:#17788A;--chip:#E3EEF1;
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --body:'Figtree','Segoe UI',system-ui,sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0F1A2E;--surface:#17263F;--ink:#EEF3F9;--muted:#9FB0C6;--line:#2B3D5A;--accent:#F5B72B;--accent-ink:#13233F;--teal:#52C0D2;--chip:#1E3350;}
+}
+:root[data-theme="dark"]{--bg:#0F1A2E;--surface:#17263F;--ink:#EEF3F9;--muted:#9FB0C6;--line:#2B3D5A;--accent:#F5B72B;--accent-ink:#13233F;--teal:#52C0D2;--chip:#1E3350;}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px 20px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+nav b{font:800 18px var(--display)}
+nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;font-size:15px;font-weight:500}
+nav a{text-decoration:none;color:var(--muted)}nav a:hover{color:var(--ink)}
+.hero{padding:64px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:44px;align-items:center}
+h1{font:800 clamp(44px,8vw,84px)/.98 var(--display);letter-spacing:-.03em;margin:0 0 20px}
+h1 span{display:block;background:linear-gradient(transparent 62%,var(--accent) 62%,var(--accent) 92%,transparent 92%);width:fit-content}
+.lead{font-size:19px;color:var(--muted);max-width:34em;margin:0 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:13px 22px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
+.btn.main{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:hover{transform:translateY(-2px)}
+.rec{background:var(--surface);border:2px solid var(--ink);border-radius:14px;box-shadow:8px 8px 0 var(--accent);overflow:hidden;font-size:15px}
+.rec header{background:var(--ink);color:var(--bg);padding:10px 16px;font-weight:600;display:flex;justify-content:space-between}
+.rec header i{font-style:normal;color:var(--accent)}
+.rec dl{margin:0;padding:6px 16px 10px}
+.rec div{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.rec div:last-child{border:0}
+.rec dt{color:var(--teal);font-weight:600}.rec dd{margin:0}
+.ed{background:#0E1727;color:#E6EDF7;border:2px solid var(--ink);border-radius:14px;box-shadow:8px 8px 0 var(--accent);overflow:hidden}
+.ed .bar{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;background:#18263E;align-items:center}
+.ed .bar i{width:11px;height:11px;border-radius:50%;background:#F5B72B;margin-right:2px}
+.ed .bar i+i{background:#52C0D2}.ed .bar i+i+i{background:#8AD08A;margin-right:10px}
+.ed button{font:600 14px var(--body);color:#9FB0C6;background:none;border:0;padding:6px 12px;border-radius:8px;cursor:pointer}
+.ed button[aria-selected=true]{background:#F5B72B;color:#13233F}
+.ed pre{margin:0;padding:22px;overflow-x:auto;font:15px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;tab-size:4}
+.ed pre[hidden]{display:none}
+.k{color:#F5B72B}.s{color:#8AD08A}.f{color:#52C0D2}.c{color:#7F90A8}
+.note{color:var(--muted);font-size:15px;margin:18px 0 0}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font:800 clamp(30px,5vw,44px)/1.05 var(--display);letter-spacing:-.02em;margin:0 0 28px}
+h3{font:700 22px/1.2 var(--display);margin:0 0 4px}
+.about{max-width:42em;font-size:19px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.skill{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px}
+.skill h3{font-size:17px;color:var(--teal);margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--chip);padding:5px 13px;border-radius:99px;font-size:15px;font-weight:500}
+.project{background:var(--surface);border:2px solid var(--ink);border-radius:16px;padding:32px;display:grid;grid-template-columns:1fr 1.3fr;gap:32px}
+.project p{color:var(--muted);margin:8px 0 18px}
+.project ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.project li{padding-left:28px;position:relative}
+.project li::before{content:"";position:absolute;left:0;top:.5em;width:14px;height:14px;border-radius:4px;background:var(--accent)}
+.tl{display:grid;gap:22px;border-left:3px solid var(--accent);padding-left:26px;margin-left:6px}
+.tl article{position:relative}
+.tl article::before{content:"";position:absolute;left:-36px;top:7px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--ink)}
+.tl p{margin:0;color:var(--muted)}.tl .when{font-weight:600;color:var(--teal)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.contact{text-align:left}
+.contact a.big{font:800 clamp(24px,5vw,48px)/1.1 var(--display);letter-spacing:-.02em;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:6px;text-underline-offset:6px;word-break:break-word}
+.contact p{margin:20px 0 0;color:var(--muted)}
+footer{padding:28px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+.hero .wrap>*{animation:rise .7s ease both}.hero .wrap>*:nth-child(2){animation-delay:.15s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@media (max-width:760px){
+  .hero{padding-top:36px}.hero .wrap,.project,.two{grid-template-columns:1fr}
+  .project{padding:22px}nav ul{gap:14px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>MYK</b>
+<ul><li><a href="#project">Project</a></li><li><a href="#code">Code</a></li><li><a href="#skills">Skills</a></li><li><a href="#journey">Journey</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
+
+<main>
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>Mohamed <span>Yahiya Kalith</span></h1>
+    <p class="lead">B.Sc. Computer Science graduate who writes Python, C++ and SQL to solve real problems. Looking for an entry-level role where I can keep learning and contribute from day one.</p>
+    <div class="btns"><a class="btn main" href="#contact">Get in touch</a><a class="btn" href="#project">See my project</a></div>
+  </div>
+  <aside class="rec" aria-label="Quick facts">
+    <header><span>students</span><i>1 row</i></header>
+    <dl>
+      <div><dt>name</dt><dd>Mohamed Yahiya Kalith</dd></div>
+      <div><dt>degree</dt><dd>B.Sc. Computer Science, 2025</dd></div>
+      <div><dt>knows</dt><dd>Python, C++, MySQL, Linux</dd></div>
+      <div><dt>based in</dt><dd>Chennai</dd></div>
+      <div><dt>status</dt><dd>Open to entry-level roles</dd></div>
+    </dl>
+  </aside>
+</div></div>
+
+<section id="about"><div class="wrap">
+  <h2>About me</h2>
+  <p class="about">I’m a motivated Computer Science graduate with a working knowledge of Python, C++, HTML, MySQL, Linux, Windows, Data Structures and DBMS. I enjoy learning new technologies, breaking problems into small steps, and building things that work. I’m open to roles in both IT and non-IT companies.</p>
+</div></section>
+
+<section id="project"><div class="wrap">
+  <h2>Project</h2>
+  <div class="project">
+    <div>
+      <h3>Student Management System</h3>
+      <p>A desktop-style record manager that replaces paper registers with a searchable database.</p>
+      <div class="chips"><span class="chip">Python</span><span class="chip">MySQL</span></div>
+    </div>
+    <ul>
+      <li>Add, view, search and delete student records from one application.</li>
+      <li>Connected Python to MySQL so records are stored permanently.</li>
+      <li>Applied core programming and database concepts to a real record-keeping problem.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="code"><div class="wrap">
+  <h2>Code</h2>
+  <div class="ed">
+    <div class="bar" role="tablist" aria-label="Student Management System functions"><i></i><i></i><i></i>
+      <button role="tab" aria-selected="true" data-t="0">add.py</button><button role="tab" aria-selected="false" data-t="1">view.py</button><button role="tab" aria-selected="false" data-t="2">search.py</button><button role="tab" aria-selected="false" data-t="3">delete.py</button></div>
+<pre><span class="c"># Add a new student record to MySQL</span>
+<span class="k">def</span> <span class="f">add_student</span>(db, name, dept, year):
+    cur = db.cursor()
+    cur.execute(
+        <span class="s">"INSERT INTO students (name, dept, year) VALUES (%s, %s, %s)"</span>,
+        (name, dept, year))
+    db.commit()</pre>
+<pre hidden><span class="c"># Show every saved student</span>
+<span class="k">def</span> <span class="f">view_students</span>(db):
+    cur = db.cursor()
+    cur.execute(<span class="s">"SELECT * FROM students"</span>)
+    <span class="k">for</span> row <span class="k">in</span> cur.fetchall():
+        <span class="f">print</span>(row)</pre>
+<pre hidden><span class="c"># Find students whose name contains the text</span>
+<span class="k">def</span> <span class="f">search_student</span>(db, text):
+    cur = db.cursor()
+    cur.execute(
+        <span class="s">"SELECT * FROM students WHERE name LIKE %s"</span>,
+        (<span class="s">f"%{text}%"</span>,))
+    <span class="k">return</span> cur.fetchall()</pre>
+<pre hidden><span class="c"># Remove a student by id</span>
+<span class="k">def</span> <span class="f">delete_student</span>(db, student_id):
+    cur = db.cursor()
+    cur.execute(<span class="s">"DELETE FROM students WHERE id = %s"</span>, (student_id,))
+    db.commit()</pre>
+  </div>
+  <p class="note">Sample code showing how the Student Management System’s four features work with Python and MySQL.</p>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div class="skill"><h3>Programming</h3><div class="chips"><span class="chip">Python</span><span class="chip">C++</span></div></div>
+    <div class="skill"><h3>Web</h3><div class="chips"><span class="chip">HTML</span></div></div>
+    <div class="skill"><h3>Database</h3><div class="chips"><span class="chip">MySQL</span><span class="chip">DBMS</span></div></div>
+    <div class="skill"><h3>Systems</h3><div class="chips"><span class="chip">Linux</span><span class="chip">Windows</span></div></div>
+    <div class="skill"><h3>Core concepts</h3><div class="chips"><span class="chip">Data Structures</span><span class="chip">DBMS</span></div></div>
+    <div class="skill"><h3>Working style</h3><div class="chips"><span class="chip">Problem solving</span><span class="chip">Communication</span><span class="chip">Teamwork</span><span class="chip">Quick learning</span><span class="chip">Time management</span></div></div>
+  </div>
+</div></section>
+
+<section id="journey"><div class="wrap two">
+  <div>
+    <h2>Education</h2>
+    <div class="tl">
+      <article><span class="when">2022 – 2025</span><h3>B.Sc. Computer Science</h3><p>Jamal Mohamed College, Trichy<br>CGPA 7.1 / 10</p></article>
+      <article><span class="when">2021</span><h3>Higher Secondary</h3><p>N.S.M.V.P.S. Higher Secondary School, Devakottai<br>77%</p></article>
+    </div>
+  </div>
+  <div>
+    <h2>Experience</h2>
+    <div class="tl">
+      <article><span class="when">Internship</span><h3>Intern</h3><p>Ilife Innovation Limited</p></article>
+    </div>
+    <h2 style="margin-top:44px">Languages</h2>
+    <div class="chips"><span class="chip">Tamil – native</span><span class="chip">English – working proficiency</span></div>
+  </div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+  <h2>Let’s talk</h2>
+  <a class="big" href="mailto:yahiyasalam78@gmail.com">yahiyasalam78@gmail.com</a>
+  <p>Call <a href="tel:+918056406374">8056406374</a> · Maduravoyal, Chennai</p>
+</div></section>
+</main>
+<footer><div class="wrap">© 2026 Mohamed Yahiya Kalith</div></footer>
+<script>
+const tabs=[...document.querySelectorAll('.ed [role=tab]')],panes=[...document.querySelectorAll('.ed pre')];
+tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach((x,i)=>{const on=x===b;x.setAttribute('aria-selected',on);panes[i].hidden=!on;});}));
+</script>
+</body>
+</html>
