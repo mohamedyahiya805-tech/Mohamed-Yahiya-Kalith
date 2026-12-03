@@ -1,0 +1,32 @@
+
+body {
+    background-color: #f5f6fa;
+    font-family: Arial, sans-serif;
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+}
+
+#taskList .card {
+    transition: 0.2s ease;
+}
+
+#taskList .card:hover {
+    transform: translateY(-3px);
+}
+
+.task-title {
+    font-weight: 600;
+    word-break: break-word;
+}
+
+.task-completed {
+    text-decoration: line-through;
+    color: gray;
+}
+
+.pagination .page-link {
+    cursor: pointer;
+}
